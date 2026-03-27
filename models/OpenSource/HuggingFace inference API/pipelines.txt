@@ -1,0 +1,86 @@
+What Is a Pipeline?
+
+A pipeline is an abstraction that chains multiple steps into a single, streamlined process, typically used in machine learning and AI tasks such as:
+- Text generation
+- Sentiment analysis
+- Translation
+- Question answering
+- Image classification
+- Summarization
+
+It simplifies the usage of models by automating preprocessing, model inference, and postprocessing.
+
+How Pipelines Work (Hugging Face Transformers Example):
+
+Example usage:
+    from transformers import pipeline
+    classifier = pipeline("sentiment-analysis")
+    result = classifier("I love using transformers!")
+
+Steps involved:
+1. You specify the task, such as "sentiment-analysis".
+2. The pipeline loads a pretrained model, tokenizer, and configuration suited to that task.
+3. Input text is tokenized and converted into model-friendly format.
+4. The model runs inference on the input.
+5. The output is converted into human-readable form, such as "positive" or "negative".
+
+Why Pipelines Are Useful:
+
+- Ease of use: Minimal code required to perform complex tasks.
+- Task-specific: Pipelines know how to handle different types of input and output for each task.
+- Model-agnostic: Easily switch models without changing pipeline logic.
+- Standardized output: Makes chaining models or tools simpler.
+
+Pipeline Components:
+
+Each pipeline includes:
+- Tokenizer: Converts raw input (text or image) into numerical tensors.
+- Model: A neural network that processes the input.
+- Preprocessing: Transforms input into a usable format for the model.
+- Postprocessing: Converts model output into a readable or actionable result.
+
+Common Hugging Face Pipeline Tasks:
+
+- Sentiment Analysis: "sentiment-analysis"
+- Question Answering: "question-answering"
+- Text Generation: "text-generation"
+- Translation: "translation_xx_to_yy"
+- Summarization: "summarization"
+- Fill in the blank: "fill-mask"
+- Image Classification: "image-classification"
+
+LangChain Pipelines (Chains):
+
+In LangChain, pipelines are referred to as "chains". These are multi-step workflows connecting:
+- Prompts
+- LLMs (e.g., GPT)
+- Tools (e.g., web search)
+- Memory
+- Output parsers
+
+Example chain:
+User Input → Prompt Template → Language Model → Output Parser → Final Answer
+
+LangChain allows building modular, reusable, AI-driven workflows.
+
+Comparison with ML Pipelines (scikit-learn):
+
+In scikit-learn, pipelines are used for chaining data processing and model steps:
+
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.linear_model import LogisticRegression
+
+    pipeline = Pipeline([
+        ("scaler", StandardScaler()),
+        ("classifier", LogisticRegression())
+    ])
+
+This sets up a workflow where data is first scaled, then passed to the classifier.
+
+Summary:
+
+- A pipeline abstracts multiple steps into a single callable process.
+- In Transformers, it manages model loading, input processing, inference, and output formatting.
+- In LangChain, chains serve a similar purpose for building LLM-powered applications.
+- Pipelines make ML and AI workflows cleaner, reusable, and easier to manage.
